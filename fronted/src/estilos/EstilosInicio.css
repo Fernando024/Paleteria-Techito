@@ -1,0 +1,211 @@
+/* Contenedor principal de la página de inicio */
+  .home-page-container {
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #1a202c, #000000, #1a202c); /* Gradiente oscuro */
+  }
+  
+  .home-page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .home-logo {
+    width: 30%;
+    height: 30%;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .home-logo:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Encabezado (Header) */
+  .home-header {
+    background: var(--rosaSalmon);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  
+  
+  .home-header h1 {
+    font-size: 3rem;
+    font-weight: 200;
+    color: var(--negro);
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    
+  }
+  
+  .home-header p {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  /* Navegación (Botones) */
+  .home-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .home-navigation button {
+    background: var(--rosaSalmon);
+    color: var(--negro);
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    transform: scale(1); /* Reset para la transformación */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .home-navigation button:hover {
+    background: var(--rosaSalmon);
+    transform: scale(1.05);
+  }
+  
+ 
+  /* Estadísticas (Stats) */
+  .home-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .home-stat-card {
+    background-color: rgba(31, 41, 55, 0.5); /* Gris oscuro semi-transparente */
+    backdrop-filter: blur(4px); /* Efecto cristal esmerilado */
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .home-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  
+  .home-stat-header h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  
+  .home-stat-header svg {
+    color: #f472b6; /* Rosa */
+  }
+  
+  .home-stat-card p {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: #f472b6; /* Rosa */
+  }
+  
+  /* Estilos específicos para el ícono de ventas semanales */
+  .home-stat-card:nth-child(2) svg {
+    color: #fb7185; /* Durazno */
+  }
+  
+  .home-stat-card:nth-child(2) p {
+    color: #fb7185; /* Durazno */
+  }
+  
+  
+  /* Productos Destacados (Featured Products) */
+  .home-featured-products-section {
+    background-color: rgba(31, 41, 55, 0.3);
+    backdrop-filter: blur(4px);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  
+  .home-featured-products-section h2 {
+    font-size: 1.875rem;
+    font-weight: bold;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 2rem;
+  }
+  
+  .home-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .home-product-card {
+    background-color: rgba(55, 65, 81, 0.5); /* Gris oscuro semi-transparente */
+    border-radius: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(236, 72, 153, 0.1);
+    transition: all 0.3s ease-in-out;
+    transform: scale(1);
+  }
+  
+  .home-product-card:hover {
+    border-color: rgba(236, 72, 153, 0.3);
+    transform: scale(1.05);
+  }
+  
+  .home-product-card img {
+    width: 100%;
+    height: 8rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  
+  .home-product-card h3 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .home-product-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .home-product-details .price {
+    color: #f472b6; /* Rosa */
+    font-weight: bold;
+    font-size: 1.125rem;
+  }
+  
+  .home-product-details .stock {
+    color: #9ca3af; /* Gris */
+    font-size: 0.875rem;
+  }
+  
+  /* Media Queries para responsividad */
+  @media (min-width: 768px) { /* Tabletas y escritorios pequeños */
+    .home-header h1 {
+      font-size: 3.75rem;
+    }
+    .home-navigation button {
+      padding: 1rem 2rem;
+    }
+  }
+  
+  @media (min-width: 1024px) { /* Escritorios */
+    .home-product-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }

@@ -1,0 +1,35 @@
+/* EstilosVentas.css */
+
+/* ... tus estilos existentes ... */
+
+.sales-table-row.expanded {
+    background-color: #e0f7fa; /* Un color ligero para la fila expandida */
+  }
+  
+  .sales-detail-row td {
+    padding: 15px;
+    background-color: #f0fafa; /* Fondo para la sección de detalles */
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .sales-expanded-products h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  .sales-expanded-products ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .sales-expanded-products li {
+    margin-bottom: 5px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #eee;
+  }
+  
+  .sales-expanded-products li:last-child {
+    border-bottom: none;
+  }

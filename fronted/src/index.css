@@ -1,0 +1,21 @@
+/* General Body Styles */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; /* A modern, clean sans-serif font */
+  
+  background-color: #0a0a0a; /* Deep almost black background */
+  color: #e0e0e0; /* Light gray for general text */
+  --negro: #0a0a0a;
+  --negroClaro: rgba(55, 65, 81, 0.2);
+  --blanco: #ffffff;
+  --morado: rgba(59, 37, 153, 0.514);
+  --azul: #59b3fd;
+  --azulClaro: #2b92b1;
+  --naranja: #d8821f;
+  --rojo: #cf2c2c;
+  --verde: #14833d;
+  --verdeClaro: #4ade80;
+  --rosaClaro: rgb(207, 114, 200);
+  --rosaOscuro: #9e395b;
+  --rosaSalmon: #fb7185;
+}

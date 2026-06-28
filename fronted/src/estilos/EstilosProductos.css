@@ -1,0 +1,655 @@
+/* Contenedor principal de la página de productos */
+.products-page-container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #1a202c, #000000, #1a202c); /* Gradiente oscuro */
+}
+
+.products-page-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Encabezado (Header) de productos */
+.products-header {
+  background: var(--rosaSalmon);
+  border-radius: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  display: flow-root; 
+}
+
+.products-header img {
+  width: 20%;
+  height: 20%;
+  transition: all 0.3s ease-in-out;
+}
+
+.products-header img:hover {
+  transform: scale(1.06);
+}
+
+.products-header h1 {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--negro);
+  margin-bottom: 0.5rem;
+}
+
+.products-back-button {
+  position: fixed;
+  bottom: 2rem;
+  left: 0.3rem;
+  z-index: 1000;
+  background-color: var(--rosaSalmon);
+  font-size: 1.5rem;
+  color: var(--blanco);
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+}
+
+.products-back-button:hover {
+  background-color: var(--rosaSalmon);
+  transform: scale(1.05);
+}
+
+/* Botón "Agregar Nuevo Producto" */
+.add-product-button-wrapper {
+  margin-bottom: 2rem;
+}
+
+.add-product-button {
+  background: var(--rosaSalmon);
+  color: var(--negro);
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+  transform: scale(1);
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.add-product-button:hover {
+  background: var(--rosaSalmon);
+  transform: scale(1.05);
+}
+
+/* Formulario "Agregar Producto" */
+.add-product-form {
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--rosaSalmon);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.add-product-form h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--blanco);
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.form-select {
+  background-color: var(--negro);
+  border: 1px solid var(--rosaSalmon);
+  border-radius: 0.75rem;
+  padding: 0.1rem 0.1rem;
+  color: var(--blanco);
+  font-size: 0.976rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-input {
+  background-color: var(--negro);
+  border: 1px solid var(--rosaSalmon);
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  color: var(--blanco);
+  font-size: 0.976rem;
+  margin-left: -0.7rem;
+  transition: all 0.2s ease-in-out;
+}
+
+  
+.form-input::placeholder {
+  color: var(--blanco);
+  font-size: 0.976rem;
+}
+
+.form-input:focus, .form-select:focus{
+  outline: none;
+}
+
+
+/* Ajuste para el input de URL de imagen */
+.form-grid .full-width-input {
+  grid-column: 1 / -1; /* Ocupa todas las columnas disponibles */
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.form-actions button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-actions .save-button {
+  border: none;
+  background: var(--verde); 
+  color: var(--blanco);
+}
+
+.form-actions .save-button:hover {
+  background: var(--verde);
+  transform: scale(1.05);
+}
+
+.form-actions .cancel-button {
+  border: none;
+ 
+  background-color:var(--rojo); 
+  color: var(--blanco);
+}
+
+.form-actions .cancel-button:hover {
+  background-color: var(--rojo);
+  transform: scale(1.05);
+}
+
+/* Lista de de cartas de los productos  */
+.product-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  min-width: 14.4rem; 
+  background-color: rgba(31, 41, 55, 0.5);  
+  backdrop-filter: blur(4px); 
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--negro);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease-in-out;
+  margin-bottom: 1rem; /* Asegúrate de que no haya margen inferior que afecte el slider */
+  scroll-snap-align: start; /* Para el snap-scroll */
+  flex-shrink: 0;
+}
+
+.product-card:hover {
+  border-color: var(--rosaSalmon);
+}
+
+.product-card img {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* Modo edición del producto */
+.product-edit-mode-inputs {
+  
+}
+
+.product-edit-mode-inputs input {
+  width: 100%;
+  background-color: rgba(55, 65, 81, 0.5);
+  border: 1px solid var(--rosaSalmon);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--blanco);
+  font-size: 0.875rem;
+  margin-left: -1rem;
+  margin-bottom: 0.7rem;
+}
+
+.product-edit-mode-inputs input:focus {
+  outline: none;
+}
+
+.product-edit-actions {
+  display: flex;
+  margin-top: 1rem;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.product-edit-actions button {
+  border: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--negro);
+  text-wrap: nowrap;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.product-edit-actions .save-edit-button {
+  transition: all 0.3s ease-in-out;
+  background-color: var(--verde); 
+}
+
+.product-edit-actions .save-edit-button:hover {
+ transform: scale(1.05);
+}
+
+.product-edit-actions .cancel-edit-button {
+  transition: all 0.3s ease-in-out;
+  background-color: var(--rojo); 
+}
+
+.product-edit-actions .cancel-edit-button:hover {
+  transform: scale(1.05);
+}
+
+/* Vista normal del producto */
+.product-info h3 {
+  color: var(--blanco);
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+.contenedor-categoria {
+  display: flex;
+  margin-bottom: 0.75rem;
+}
+
+.product-price {
+  color: #f472b6; /* Rosa */
+  font-weight: bold;
+  font-size: 1.19rem;
+  margin-right: 2.4rem;
+}
+
+.product-price-label{
+  color: var(--blanco); 
+  font-weight: 500; 
+  font-size: 1rem; 
+  margin-right: 0.1rem; 
+}
+
+.category-button{
+  position: absolute;
+  left: 11.6rem;
+  background-color: var(--morado); 
+  color: #bf98fd;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  font-size: 0.875rem;
+  transition: all 0.3s ease-in-out;
+  border: none;
+}
+
+.category-button:hover{
+  transform: scale(1.05);
+}
+
+
+.product-stock-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.product-stock-status {
+  color: #9ca3af; /* Gris */
+}
+
+.stock-label{
+  color: var(--blanco); 
+  font-weight: 500; 
+  font-size: 1rem; 
+
+}
+
+.product-stock-status {
+  
+}
+
+.status-badge {
+  position: absolute;
+  padding: .2rem .5em;
+  border-radius: 0.5rem;
+  font-size: .95rem;
+  left: 11.7rem;
+
+}
+
+.product-cost {
+  display: flex; /* Para alinear la etiqueta y el valor en la misma línea */
+  margin-bottom: 0.75rem; /* Añade un poco de espacio debajo del costo */
+  padding: 0.5rem 0; /* Relleno vertical para dar aire, sin padding horizontal si ya lo tiene el padre */
+}
+
+.product-cost-label {
+  color: var(--blanco); 
+  font-weight: 500; 
+  font-size: 1rem; 
+  margin-right: 0.2rem; 
+}
+
+.product-cost-value {
+  color: var(--azulClaro); 
+  margin-top: -0.1rem;
+  font-weight: bold; 
+  font-size: 1.15rem; 
+ 
+}
+
+.status-badge.high {
+  background-color: rgba(34, 197, 94, 0.2); /* Verde claro */
+  color: #4ade80; /* Verde */
+}
+
+.status-badge.medium {
+  background-color: rgba(234, 179, 8, 0.2); /* Amarillo claro */
+  color: #facc15; /* Amarillo */
+}
+
+.status-badge.low {
+  background-color: rgba(239, 68, 68, 0.2); /* Rojo claro */
+  color: #f87171; /* Rojo */
+}
+
+.product-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.product-actions button {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  color: var(--negro);
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-actions .sell-button {
+  flex: 1;
+  background: linear-gradient(to right, #ec4899, #fb7185);
+  font-weight: 600;
+}
+
+.product-actions .sell-button:hover:not(:disabled) {
+  background: linear-gradient(to right, #db2777, #f43f5e);
+}
+
+.product-actions .sell-button:disabled {
+  background: linear-gradient(to right, #6b7280, #4b5563); /* Gris deshabilitado */
+  cursor: not-allowed;
+}
+
+.product-actions .edit-button {
+  background-color: var(--naranja); /* Azul */
+  
+}
+
+.product-actions .edit-button:hover {
+  transform: scale(1.05);
+}
+
+.product-actions .delete-button {
+  background-color: var(--rojo); /* Rojo */
+}
+
+.product-actions .delete-button:hover {
+  transform: scale(1.05);
+}
+
+/* Estilo base para el botón de subida de archivo */
+.file-upload-button {
+  display: flex; /* Para alinear el ícono y el texto */
+  align-items: center; /* Centrar verticalmente */
+  gap: 8px; /* Espacio entre ícono y texto */
+  background-color: #ff69b4; /* Rosa */
+  color: var(--blanco);
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  justify-content: center; /* Centrar contenido horizontalmente */
+  text-align: center; /* Asegurar que el texto esté centrado si hay saltos de línea */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+.file-upload-button:hover {
+  background-color: #ff85c1; /* Un rosa un poco más claro al pasar el ratón */
+  transform: translateY(-2px); /* Pequeño efecto de levantamiento */
+}
+
+.file-upload-button:active {
+  background-color: #e0529d; /* Un rosa más oscuro al hacer clic */
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Para el input file oculto */
+.hidden-file-input {
+  display: none;
+}
+
+/* Si quieres que el botón sea de ancho completo en algunos contextos (como en los formularios) */
+.full-width-input .file-upload-button {
+  width: 100%; /* Ocupa todo el ancho disponible del contenedor */
+}
+
+/* Ajustes específicos para el botón en modo edición si necesita ser más pequeño */
+.product-edit-mode-inputs .file-upload-button.small {
+  padding: 8px 12px; /* Un poco menos de padding */
+  font-size: 0.9rem; /* Fuente más pequeña */
+}
+
+/* -----------------Controles de paginación -----------------*/
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.pagination-controls button {
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--negroClaro);
+  color: var(--blanco);
+  border: none;
+  border-radius: 0.4rem;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.pagination-controls button:hover {
+  background-color: var(--rosaSalmon);
+  transform: scale(1.02);
+}
+
+.pagination-controls button.active-page {
+  background-color: var(--rosaSalmon);
+  color: white;
+  font-weight: bold;
+}
+
+
+/* -----------------Barra de herramientas (busqueda,categoria,agregar producto)-----------------*/
+.product-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  outline: none;
+  margin-bottom: 0.4rem;
+}
+
+/* -----------------Barra de búsqueda -----------------*/
+
+.product-search-bar {
+  margin-top: -1.8rem;
+  flex: 1;
+  transition: all 0.3s ease-in-out; 
+  margin-left: 0.5rem;
+}
+
+.product-search-bar:hover {
+  transform: scale(1.01);
+}
+
+.product-search-bar input {
+  width: 97%;
+  height: 100%;
+  padding: 1rem .75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--rosaSalmon);
+  background-color: rgba(55, 65, 81, 0.2);
+  color: var(--blanco);
+  font-size: 1rem;
+}
+
+.product-search-bar input::placeholder {
+  color: var(--blanco);
+}
+
+.product-search-bar input:focus {
+  outline: none;
+}
+
+/* -----------------Barra de filtro por categoría -----------------*/
+
+.product-category-filter {
+  margin-left: auto;
+  margin-top: -1.8rem;
+}
+
+.category-select {
+  padding: 1.1rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--rosaSalmon);
+  color: var(--negro);
+  border: none;
+  font-size: 1rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.category-select:hover {
+  transform: scale(1.05);
+}
+
+.category-select:focus {
+  outline: none;
+}
+
+.category-select option {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+.category-select:hover {
+  background-color: var(--rosaSalmon);
+  outline: none;
+}
+
+/* -----------------Botón para editar la imagen -----------------*/
+
+.product-image-wrapper {
+  position: relative;
+  display: inline-block; /* Para que el botón se posicione relativo a la imagen */
+  width: 100%; /* Ajusta según el diseño que tengas */
+}
+
+.product-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Botón pequeño para editar en esquina superior derecha */
+.edit-image-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.edit-image-button:hover {
+  background-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* -----------------Titulos de formulario de edición -----------------*/
+
+.form-title {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+  font-size: .9rem; 
+  font-weight: bold; 
+  color: var(--blanco); 
+  margin-left: -1rem;  
+}
+
+
+/* Media Queries para responsividad */
+@media (min-width: 768px) { /* Tabletas y escritorios pequeños */
+  .products-header h1 {
+    font-size: 3rem;
+  }
+ 
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .product-list-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+}
+
+@media (min-width: 1024px) { /* Escritorios */
+  .product-list-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
